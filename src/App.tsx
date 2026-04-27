@@ -204,7 +204,7 @@ const App: React.FC = () => {
       </head>
       <body>
         <div class="header">BIÊN BẢN TRẬN ĐẤU</div>
-        <div class="sub-header">Giải vô địch Cờ vua - Swiss Chess Assistant</div>
+        <div class="sub-header">Giải vô địch Cờ vua - XÃ NGUYỄN VIỆT KHÁI </div>
         
         <div class="info-section">
           <p><b>Vòng đấu:</b> ${roundNum} &nbsp;&nbsp;&nbsp;&nbsp; <b>Bàn số:</b> ${tableIdx + 1}</p>
@@ -309,7 +309,7 @@ const App: React.FC = () => {
       </head>
       <body>
         <div class="header">KẾT QUẢ CHUNG CUỘC</div>
-        <div class="sub-header">Giải vô địch Cờ vua - Swiss Chess Assistant<br>Tổng số vòng: ${totalRounds}</div>
+        <div class="sub-header">Giải vô địch Cờ vua - XÃ NGUYỄN VIỆT KHÁI<br>Tổng số vòng: ${totalRounds}</div>
         
         <table>
           <thead>
@@ -396,21 +396,24 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#E4E3E0] text-[#141414] font-sans p-4 md:p-8">
+    <div className="min-h-screen bg-chess-bg text-chess-ink font-sans p-4 md:p-8 selection:bg-chess-gold selection:text-white">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <header className="mb-8 border-b border-[#141414] pb-4 flex justify-between items-end">
+        <header className="mb-12 flex flex-col md:flex-row justify-between items-center md:items-end gap-4">
           <div>
-            <h1 className="text-4xl font-bold tracking-tighter uppercase italic font-serif">
-              Swiss Chess Assistant
+            <h1 className="text-5xl font-bold tracking-tight uppercase italic font-serif text-chess-blue">
+              TRƯỜNG TH RẠCH CHÈO
             </h1>
-            <p className="text-sm opacity-60 font-mono">Tournament Management System v1.0</p>
+            <div className="flex items-center gap-2 mt-2">
+              <span className="h-[1px] w-12 bg-chess-gold"></span>
+              <p className="text-xs font-bold tracking-widest text-chess-gold uppercase font-mono">PHIÊN BẢN V 1.0</p>
+            </div>
           </div>
           <div className="flex gap-4">
             {tournamentStarted && (
               <button 
                 onClick={resetTournament}
-                className="flex items-center gap-2 px-4 py-2 border border-[#141414] hover:bg-[#141414] hover:text-[#E4E3E0] transition-colors text-xs uppercase font-bold"
+                className="flex items-center gap-2 px-5 py-2.5 bg-white border border-chess-ink/10 rounded-full hover:bg-red-50 hover:text-red-600 hover:border-red-200 transition-all font-bold text-xs uppercase shadow-sm"
               >
                 <RotateCcw size={14} /> Reset
               </button>
@@ -418,54 +421,56 @@ const App: React.FC = () => {
           </div>
         </header>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Left Column: Player Management / Standings */}
-          <div className="lg:col-span-1 space-y-8">
-            <section className="border border-[#141414] p-6 bg-white/50">
-              <h2 className="text-xl font-bold mb-4 flex items-center gap-2 border-b border-[#141414] pb-2 italic font-serif">
-                <Users size={20} /> Danh sách kỳ thủ
+          <div className="lg:col-span-4 space-y-8">
+            <section className="chess-card p-6">
+              <h2 className="text-xl font-bold mb-6 flex items-center gap-2 text-chess-blue italic font-serif border-b border-chess-ink/5 pb-3">
+                <Users size={20} className="text-chess-gold" /> Danh sách kỳ thủ
               </h2>
               
               {!tournamentStarted && (
-                <div className="space-y-4 mb-6">
-                  <div className="flex flex-col gap-2">
-                    <label className="text-[10px] uppercase font-bold opacity-50">Tên kỳ thủ</label>
+                <div className="space-y-5 mb-8">
+                  <div className="space-y-1.5">
+                    <label className="text-[10px] uppercase font-bold text-chess-ink/40 tracking-wider">Tên kỳ thủ</label>
                     <input 
                       type="text" 
                       value={newPlayerName}
                       onChange={(e) => setNewPlayerName(e.target.value)}
                       placeholder="Nhập tên..."
-                      className="bg-transparent border-b border-[#141414] py-1 focus:outline-none font-mono"
+                      className="w-full bg-chess-bg/50 border border-chess-ink/10 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-chess-gold/30 font-medium transition-all"
                     />
                   </div>
-                  <div className="flex flex-col gap-2">
-                    <label className="text-[10px] uppercase font-bold opacity-50">Elo / Rating (Tùy chọn)</label>
-                    <input 
-                      type="number" 
-                      value={newPlayerRating}
-                      onChange={(e) => setNewPlayerRating(e.target.value)}
-                      placeholder="1200"
-                      className="bg-transparent border-b border-[#141414] py-1 focus:outline-none font-mono"
-                    />
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <label className="text-[10px] uppercase font-bold opacity-50">Số vòng đấu</label>
-                    <input 
-                      type="number" 
-                      value={totalRounds}
-                      onChange={(e) => setTotalRounds(Math.max(1, parseInt(e.target.value) || 1))}
-                      placeholder="5"
-                      className="bg-transparent border-b border-[#141414] py-1 focus:outline-none font-mono"
-                    />
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <label className="text-[10px] uppercase font-bold text-chess-ink/40 tracking-wider">Elo / Rating</label>
+                      <input 
+                        type="number" 
+                        value={newPlayerRating}
+                        onChange={(e) => setNewPlayerRating(e.target.value)}
+                        placeholder="1200"
+                        className="w-full bg-chess-bg/50 border border-chess-ink/10 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-chess-gold/30 font-mono transition-all"
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-[10px] uppercase font-bold text-chess-ink/40 tracking-wider">Số vòng đấu</label>
+                      <input 
+                        type="number" 
+                        value={totalRounds}
+                        onChange={(e) => setTotalRounds(Math.max(1, parseInt(e.target.value) || 1))}
+                        placeholder="5"
+                        className="w-full bg-chess-bg/50 border border-chess-ink/10 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-chess-gold/30 font-mono transition-all"
+                      />
+                    </div>
                   </div>
                   <button 
                     onClick={addPlayer}
-                    className="w-full py-2 bg-[#141414] text-[#E4E3E0] uppercase text-xs font-bold hover:bg-opacity-90 transition-all flex items-center justify-center gap-2"
+                    className="w-full py-3 bg-chess-blue text-white rounded-xl uppercase text-xs font-bold hover:bg-chess-ink transition-all shadow-lg shadow-chess-blue/20 flex items-center justify-center gap-2"
                   >
-                    <UserPlus size={14} /> Thêm kỳ thủ
+                    <UserPlus size={16} /> Thêm kỳ thủ
                   </button>
 
-                  <div className="relative">
+                  <div className="relative pt-2">
                     <input 
                       type="file" 
                       accept=".txt,.csv" 
@@ -475,35 +480,40 @@ const App: React.FC = () => {
                     />
                     <label 
                       htmlFor="file-upload"
-                      className="w-full py-2 border border-[#141414] text-[#141414] uppercase text-xs font-bold hover:bg-[#141414] hover:text-[#E4E3E0] transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-2.5 border border-chess-blue/20 text-chess-blue rounded-xl uppercase text-[10px] font-bold hover:bg-chess-blue hover:text-white transition-all flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <Upload size={14} /> Nhập từ file (.txt, .csv)
                     </label>
-                    <p className="text-[8px] opacity-40 mt-1 text-center italic">Định dạng: Tên,Elo (mỗi người 1 dòng)</p>
                   </div>
                 </div>
               )}
 
-              <div className="max-h-[400px] overflow-y-auto font-mono text-sm">
+              <div className="max-h-[350px] overflow-y-auto rounded-xl border border-chess-ink/5 bg-chess-bg/30">
                 {players.length === 0 ? (
-                  <p className="italic opacity-40 text-center py-4">Chưa có kỳ thủ nào</p>
+                  <div className="flex flex-col items-center justify-center py-10 opacity-30">
+                    <Users size={32} strokeWidth={1} />
+                    <p className="text-xs italic mt-2">Chưa có kỳ thủ nào</p>
+                  </div>
                 ) : (
                   <table className="w-full text-left">
-                    <thead>
-                      <tr className="border-b border-[#141414] opacity-50 text-[10px] uppercase">
-                        <th className="py-2">Tên</th>
-                        <th className="py-2 text-right">Rating</th>
-                        {!tournamentStarted && <th className="py-2 text-right">Xóa</th>}
+                    <thead className="sticky top-0 bg-white/80 backdrop-blur-sm shadow-sm">
+                      <tr className="text-[10px] uppercase font-bold text-chess-ink/40">
+                        <th className="px-4 py-3">Kỳ thủ</th>
+                        <th className="px-4 py-3 text-right">Rating</th>
+                        {!tournamentStarted && <th className="px-4 py-3 text-right"></th>}
                       </tr>
                     </thead>
-                    <tbody>
+                    <tbody className="text-sm">
                       {players.map((p) => (
-                        <tr key={p.id} className="border-b border-[#141414]/10 hover:bg-[#141414]/5">
-                          <td className="py-2 font-medium">{p.name}</td>
-                          <td className="py-2 text-right opacity-60">{p.rating || '-'}</td>
+                        <tr key={p.id} className="border-b border-chess-ink/5 hover:bg-chess-gold/5 transition-colors group">
+                          <td className="px-4 py-3 font-medium">{p.name}</td>
+                          <td className="px-4 py-3 text-right font-mono text-chess-ink/50">{p.rating || '-'}</td>
                           {!tournamentStarted && (
-                            <td className="py-2 text-right">
-                              <button onClick={() => removePlayer(p.id)} className="text-red-600 hover:scale-110 transition-transform">
+                            <td className="px-4 py-3 text-right">
+                              <button 
+                                onClick={() => removePlayer(p.id)} 
+                                className="text-red-400 hover:text-red-600 transition-colors opacity-0 group-hover:opacity-100"
+                              >
                                 <Trash2 size={14} />
                               </button>
                             </td>
@@ -516,16 +526,16 @@ const App: React.FC = () => {
               </div>
 
               {!tournamentStarted && players.length >= 2 && !isManualSetup && (
-                <div className="space-y-3 mt-6">
+                <div className="space-y-4 mt-8">
                   <button 
                     onClick={startTournament}
-                    className="w-full py-4 border-2 border-[#141414] hover:bg-[#141414] hover:text-[#E4E3E0] transition-all uppercase font-black tracking-widest flex items-center justify-center gap-3"
+                    className="w-full py-4 bg-chess-gold text-white rounded-2xl shadow-xl shadow-chess-gold/20 hover:scale-[1.02] active:scale-[0.98] transition-all uppercase font-black tracking-widest flex items-center justify-center gap-3"
                   >
-                    <Play size={20} /> Bắt đầu tự động
+                    <Play size={20} fill="currentColor" /> Bắt đầu tự động
                   </button>
                   <button 
                     onClick={() => setIsManualSetup(true)}
-                    className="w-full py-3 border border-[#141414] hover:bg-[#141414] hover:text-[#E4E3E0] transition-all uppercase font-bold text-xs flex items-center justify-center gap-2"
+                    className="w-full py-3 bg-white border border-chess-blue/20 text-chess-blue rounded-2xl hover:bg-chess-blue hover:text-white transition-all uppercase font-bold text-xs flex items-center justify-center gap-2"
                   >
                     <Settings2 size={16} /> Sắp xếp thủ công (Vòng 1)
                   </button>
@@ -534,20 +544,20 @@ const App: React.FC = () => {
             </section>
 
             {isManualSetup && (
-              <section className="border border-[#141414] p-6 bg-white shadow-[4px_4px_0px_0px_rgba(20,20,20,1)]">
-                <div className="flex justify-between items-center mb-4 border-b border-[#141414] pb-2">
-                  <h2 className="text-xl font-bold italic font-serif">Sắp xếp Vòng 1</h2>
-                  <button onClick={() => setIsManualSetup(false)} className="opacity-50 hover:opacity-100"><X size={18} /></button>
+              <section className="chess-card p-6 border-2 border-chess-gold shadow-xl shadow-chess-gold/10">
+                <div className="flex justify-between items-center mb-6">
+                  <h2 className="text-xl font-bold italic font-serif text-chess-blue">Sắp xếp Vòng 1</h2>
+                  <button onClick={() => setIsManualSetup(false)} className="text-chess-ink/30 hover:text-chess-ink transition-colors"><X size={20} /></button>
                 </div>
 
-                <div className="space-y-4 mb-6">
-                  <div className="grid grid-cols-2 gap-2">
-                    <div className="flex flex-col gap-1">
-                      <label className="text-[8px] uppercase font-bold opacity-50">Quân Trắng</label>
+                <div className="space-y-4 mb-8">
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <label className="text-[10px] uppercase font-bold text-chess-ink/40 tracking-wider">Quân Trắng</label>
                       <select 
                         value={selectedP1}
                         onChange={(e) => setSelectedP1(e.target.value)}
-                        className="bg-transparent border border-[#141414] p-1 text-xs font-mono focus:outline-none"
+                        className="w-full bg-chess-bg/50 border border-chess-ink/10 rounded-lg px-2 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-chess-gold/30 appearance-none transition-all"
                       >
                         <option value="">Chọn...</option>
                         {unpairedPlayers.map(p => (
@@ -555,12 +565,12 @@ const App: React.FC = () => {
                         ))}
                       </select>
                     </div>
-                    <div className="flex flex-col gap-1">
-                      <label className="text-[8px] uppercase font-bold opacity-50">Quân Đen (hoặc Bye)</label>
+                    <div className="space-y-1.5">
+                      <label className="text-[10px] uppercase font-bold text-chess-ink/40 tracking-wider">Quân Đen</label>
                       <select 
                         value={selectedP2}
                         onChange={(e) => setSelectedP2(e.target.value)}
-                        className="bg-transparent border border-[#141414] p-1 text-xs font-mono focus:outline-none"
+                        className="w-full bg-chess-bg/50 border border-chess-ink/10 rounded-lg px-2 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-chess-gold/30 appearance-none transition-all"
                       >
                         <option value="">Chọn (Trống = Bye)</option>
                         {unpairedPlayers.map(p => (
@@ -572,64 +582,83 @@ const App: React.FC = () => {
                   <button 
                     onClick={addManualPairing}
                     disabled={!selectedP1}
-                    className="w-full py-2 bg-[#141414] text-[#E4E3E0] uppercase text-[10px] font-bold disabled:opacity-30"
+                    className="w-full py-2.5 bg-chess-blue text-white rounded-xl uppercase text-[10px] font-bold disabled:opacity-20 hover:bg-chess-ink transition-all"
                   >
-                    Thêm cặp đấu
+                    Xác nhận cặp đấu
                   </button>
                 </div>
 
-                <div className="space-y-2 mb-6">
-                  <p className="text-[10px] uppercase font-bold opacity-50 border-b border-[#141414]/10 pb-1">Cặp đấu đã chọn</p>
-                  {manualPairings.length === 0 && <p className="text-[10px] italic opacity-40 py-2">Chưa có cặp đấu nào</p>}
-                  {manualPairings.map((p, i) => (
-                    <div key={i} className="flex justify-between items-center text-xs font-mono bg-[#F9F9F8] p-2 border border-[#141414]/5">
-                      <span>{p.white?.name} vs {p.black?.name || 'BYE'}</span>
-                      <button onClick={() => removeManualPairing(i)} className="text-red-600"><X size={12} /></button>
-                    </div>
-                  ))}
+                <div className="space-y-3 mb-8">
+                  <p className="text-[10px] uppercase font-bold text-chess-ink/40 tracking-wider flex items-center gap-2">
+                    Cặp đấu đã chọn <span className="h-[1px] flex-1 bg-chess-ink/5"></span>
+                  </p>
+                  {manualPairings.length === 0 && <p className="text-[10px] italic opacity-40 text-center py-4 bg-chess-bg/30 rounded-lg border border-dashed border-chess-ink/10">Chưa có cặp đấu nào</p>}
+                  <div className="space-y-2">
+                    {manualPairings.map((p, i) => (
+                      <div key={i} className="flex justify-between items-center text-xs p-3 bg-white border border-chess-ink/5 rounded-xl shadow-sm">
+                        <div className="flex items-center gap-3">
+                          <span className="w-5 h-5 flex items-center justify-center bg-chess-ink text-white rounded-md text-[8px]">M{i+1}</span>
+                          <span className="font-semibold text-chess-blue">{p.white?.name}</span>
+                          <span className="text-chess-ink/30 italic">vs</span>
+                          <span className="font-semibold text-chess-blue">{p.black?.name || 'BYE'}</span>
+                        </div>
+                        <button onClick={() => removeManualPairing(i)} className="text-red-400 hover:text-red-600 transition-colors"><Trash2 size={12} /></button>
+                      </div>
+                    ))}
+                  </div>
                 </div>
 
                 <button 
                   onClick={startWithManualPairings}
                   disabled={unpairedPlayers.length > 0 && manualPairings.length === 0}
-                  className="w-full py-3 bg-[#141414] text-[#E4E3E0] uppercase font-black tracking-widest text-xs"
+                  className="w-full py-4 bg-chess-blue text-white rounded-2xl uppercase font-black tracking-[0.2em] text-xs hover:bg-chess-ink transition-all shadow-xl shadow-chess-blue/20"
                 >
-                  Bắt đầu với cặp đấu này
+                  Khởi tranh giải đấu
                 </button>
               </section>
             )}
 
             {tournamentStarted && (
-              <section className="border border-[#141414] p-6 bg-[#141414] text-[#E4E3E0]">
-                <h2 className="text-xl font-bold mb-4 flex items-center gap-2 border-b border-[#E4E3E0]/30 pb-2 italic font-serif">
-                  <Trophy size={20} /> Bảng xếp hạng
-                </h2>
-                <div className="space-y-2 font-mono text-xs">
-                  <div className="grid grid-cols-6 opacity-50 uppercase font-bold mb-2 pb-1 border-b border-[#E4E3E0]/10">
-                    <div className="col-span-1">Hạng</div>
-                    <div className="col-span-3">Kỳ thủ</div>
-                    <div className="col-span-1 text-right">Điểm</div>
-                    <div className="col-span-1 text-right">BH</div>
-                  </div>
-                  {standings.map((p, idx) => (
-                    <div key={p.id} className="grid grid-cols-6 py-1 border-b border-[#E4E3E0]/5 hover:bg-white/5">
-                      <div className="col-span-1 opacity-50">{idx + 1}</div>
-                      <div className="col-span-3 truncate font-bold">{p.name}</div>
-                      <div className="col-span-1 text-right text-yellow-400">{p.score}</div>
-                      <div className="col-span-1 text-right opacity-60">{p.buchholz}</div>
+              <section className="chess-card bg-chess-blue text-white shadow-2xl shadow-chess-blue/30 border-none relative overflow-hidden">
+                <div className="absolute top-0 right-0 p-8 opacity-5">
+                   <Trophy size={120} strokeWidth={1} />
+                </div>
+                <div className="relative z-10 p-6">
+                  <h2 className="text-xl font-bold mb-6 flex items-center gap-2 text-chess-gold italic font-serif">
+                    <Trophy size={20} /> Bảng xếp hạng
+                  </h2>
+                  <div className="space-y-1 font-mono text-xs">
+                    <div className="grid grid-cols-6 text-[9px] uppercase font-bold text-white/40 mb-3 ml-2">
+                      <div className="col-span-1">Hạng</div>
+                      <div className="col-span-3">Kỳ thủ</div>
+                      <div className="col-span-1 text-right">D</div>
+                      <div className="col-span-1 text-right">BH</div>
                     </div>
-                  ))}
+                    {standings.map((p, idx) => (
+                      <div key={p.id} className={`grid grid-cols-6 items-center px-3 py-2.5 rounded-lg border border-transparent transition-all ${idx === 0 ? 'bg-white/10 border-chess-gold/30 shadow-inner translate-x-1' : 'hover:bg-white/5'}`}>
+                        <div className="col-span-1 text-[10px] font-bold flex items-center gap-2">
+                          {idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : idx + 1}
+                        </div>
+                        <div className="col-span-3 truncate font-medium">{p.name}</div>
+                        <div className="col-span-1 text-right font-bold text-chess-gold">{p.score}</div>
+                        <div className="col-span-1 text-right text-white/50">{p.buchholz}</div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </section>
             )}
           </div>
 
           {/* Right Column: Active Round / Pairings */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-8">
             {!tournamentStarted ? (
-              <div className="h-full flex flex-col items-center justify-center border-2 border-dashed border-[#141414]/20 rounded-lg p-12 text-center">
-                <Users size={48} className="opacity-10 mb-4" />
-                <h3 className="text-2xl font-serif italic opacity-30">Vui lòng thêm kỳ thủ và bắt đầu giải đấu</h3>
+              <div className="h-full min-h-[600px] flex flex-col items-center justify-center border-4 border-dashed border-chess-ink/5 rounded-[40px] p-12 text-center bg-white/40 group hover:bg-white group-hover:border-chess-gold/10 transition-all">
+                <div className="w-16 h-16 bg-chess-bg rounded-full flex items-center justify-center mb-6 shadow-sm border border-chess-ink/5 group-hover:scale-110 transition-transform">
+                   <Users size={32} className="text-chess-blue opacity-40" />
+                </div>
+                <h3 className="text-3xl font-serif italic text-chess-blue mb-4">Sẵn sàng để bắt đầu?</h3>
+                <p className="max-w-xs text-sm text-chess-ink/40 leading-relaxed">Vui lòng thêm ít nhất 2 kỳ thủ để hệ thống có thể sắp xếp các cặp đấu tự động theo hệ Thụy Sỹ.</p>
               </div>
             ) : (
               <div className="space-y-8">
@@ -637,144 +666,175 @@ const App: React.FC = () => {
                 <AnimatePresence mode="wait">
                   <motion.section 
                     key={currentRoundNumber}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -20 }}
-                    className="border border-[#141414] p-8 bg-white shadow-[8px_8px_0px_0px_rgba(20,20,20,1)]"
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -20 }}
+                    className="chess-card bg-white shadow-2xl shadow-chess-ink/10 relative"
                   >
-                    <div className="flex justify-between items-center mb-8 border-b-2 border-[#141414] pb-4">
-                      <div>
-                        <span className="text-[10px] uppercase font-bold bg-[#141414] text-[#E4E3E0] px-2 py-1">Vòng đấu hiện tại</span>
-                        <h2 className="text-4xl font-black italic font-serif mt-2">Vòng {currentRoundNumber}</h2>
-                      </div>
-                      <div className="flex gap-2">
-                        <button 
-                          onClick={() => exportRoundToWord(rounds[currentRoundNumber - 1])}
-                          className="px-4 py-3 border border-[#141414] uppercase font-bold text-[10px] hover:bg-white transition-all flex items-center gap-2"
-                          title="Xuất danh sách cặp đấu"
-                        >
-                          <FileDown size={14} /> Xuất DS
-                        </button>
-                        {isTournamentFinished ? (
-                          <button 
-                            onClick={exportResultsToWord}
-                            className="px-6 py-3 bg-yellow-500 text-[#141414] border-2 border-[#141414] uppercase font-black text-sm hover:scale-105 transition-transform flex items-center gap-2"
-                          >
-                            <Trophy size={16} /> Xuất kết quả chung cuộc
-                          </button>
-                        ) : rounds[currentRoundNumber - 1]?.isCompleted ? (
-                          <button 
-                            onClick={nextRound}
-                            className="px-6 py-3 bg-[#141414] text-[#E4E3E0] uppercase font-bold text-sm hover:scale-105 transition-transform flex items-center gap-2"
-                          >
-                            Vòng tiếp theo <Play size={16} />
-                          </button>
-                        ) : (
-                          <button 
-                            onClick={completeRound}
-                            className="px-6 py-3 border-2 border-[#141414] uppercase font-bold text-sm hover:bg-[#141414] hover:text-[#E4E3E0] transition-all flex items-center gap-2"
-                          >
-                            Hoàn thành vòng <CheckCircle2 size={16} />
-                          </button>
-                        )}
-                      </div>
-                    </div>
+                    {/* Visual Grid Background */}
+                    <div className="absolute inset-0 pattern-grid opacity-[0.03] pointer-events-none"></div>
 
-                    {isTournamentFinished && (
-                      <motion.div 
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        className="mb-8 p-6 bg-yellow-50 border-4 border-yellow-500 text-center"
-                      >
-                        <Trophy size={48} className="mx-auto text-yellow-500 mb-2" />
-                        <h3 className="text-2xl font-black uppercase italic font-serif">Giải đấu đã kết thúc!</h3>
-                        <p className="text-sm opacity-70 font-mono">Tổng cộng {totalRounds} vòng đấu đã hoàn thành.</p>
-                      </motion.div>
-                    )}
-
-                    <div className="space-y-4">
-                      {rounds[currentRoundNumber - 1]?.pairings.map((pairing, idx) => (
-                        <div key={idx} className="grid grid-cols-1 md:grid-cols-7 items-center gap-4 p-4 border border-[#141414]/10 hover:border-[#141414] transition-colors bg-[#F9F9F8]">
-                          <div className="md:col-span-3 flex items-center gap-4">
-                            <div className="w-8 h-8 flex items-center justify-center bg-white border border-[#141414] font-bold text-xs">W</div>
-                            <div className="flex-1">
-                              <p className="font-bold text-lg">{pairing.white?.name}</p>
-                              <p className="text-[10px] opacity-50 uppercase font-mono">Score: {pairing.white?.score}</p>
-                            </div>
+                    <div className="relative z-10 p-8">
+                      <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-6 border-b border-chess-ink/5 pb-8">
+                        <div>
+                          <div className="flex items-center gap-2 mb-2">
+                             <div className="w-2 h-2 rounded-full bg-chess-gold animate-pulse"></div>
+                             <span className="text-[10px] uppercase font-black text-chess-gold tracking-[0.2em]">Live Tournament</span>
                           </div>
-                          
-                          <div className="md:col-span-1 flex flex-col items-center justify-center gap-2">
-                            <span className="text-[10px] font-black opacity-20 uppercase">VS</span>
-                            <div className="flex gap-1">
-                              {pairing.black ? (
-                                <>
-                                  <button 
-                                    onClick={() => updateResult(idx, '1-0')}
-                                    disabled={rounds[currentRoundNumber - 1].isCompleted}
-                                    className={`px-2 py-1 text-[10px] font-bold border ${pairing.result === '1-0' ? 'bg-[#141414] text-white' : 'border-[#141414] hover:bg-[#141414]/10'}`}
-                                  >
-                                    1-0
-                                  </button>
-                                  <button 
-                                    onClick={() => updateResult(idx, '0.5-0.5')}
-                                    disabled={rounds[currentRoundNumber - 1].isCompleted}
-                                    className={`px-2 py-1 text-[10px] font-bold border ${pairing.result === '0.5-0.5' ? 'bg-[#141414] text-white' : 'border-[#141414] hover:bg-[#141414]/10'}`}
-                                  >
-                                    ½-½
-                                  </button>
-                                  <button 
-                                    onClick={() => updateResult(idx, '0-1')}
-                                    disabled={rounds[currentRoundNumber - 1].isCompleted}
-                                    className={`px-2 py-1 text-[10px] font-bold border ${pairing.result === '0-1' ? 'bg-[#141414] text-white' : 'border-[#141414] hover:bg-[#141414]/10'}`}
-                                  >
-                                    0-1
-                                  </button>
-                                </>
-                              ) : (
-                                <span className="text-xs font-bold uppercase text-green-600">BYE (+1)</span>
-                              )}
-                            </div>
-                            {pairing.black && (
-                              <button 
-                                onClick={() => exportMatchToWord(pairing, currentRoundNumber, idx)}
-                                className="mt-1 flex items-center gap-1 text-[8px] uppercase font-bold opacity-40 hover:opacity-100 transition-opacity"
-                              >
-                                <Download size={10} /> Xuất biên bản
-                              </button>
-                            )}
-                          </div>
-
-                          <div className="md:col-span-3 flex items-center gap-4 justify-end text-right">
-                            <div className="flex-1">
-                              <p className="font-bold text-lg">{pairing.black?.name || '---'}</p>
-                              <p className="text-[10px] opacity-50 uppercase font-mono">Score: {pairing.black?.score || 0}</p>
-                            </div>
-                            <div className="w-8 h-8 flex items-center justify-center bg-[#141414] text-[#E4E3E0] font-bold text-xs">B</div>
-                          </div>
+                          <h2 className="text-5xl font-serif italic text-chess-blue font-bold">Vòng {currentRoundNumber}</h2>
                         </div>
-                      ))}
+                        <div className="flex flex-wrap gap-3">
+                          <button 
+                            onClick={() => exportRoundToWord(rounds[currentRoundNumber - 1])}
+                            className="bg-chess-bg text-chess-blue p-3 aspect-square border border-chess-ink/5 rounded-2xl hover:bg-white hover:shadow-lg transition-all"
+                            title="Xuất danh sách cặp đấu"
+                          >
+                            <FileDown size={20} />
+                          </button>
+                          
+                          {isTournamentFinished ? (
+                            <button 
+                              onClick={exportResultsToWord}
+                              className="px-8 py-3.5 bg-chess-gold text-white rounded-2xl font-black text-sm hover:scale-105 active:scale-95 shadow-xl shadow-chess-gold/30 transition-all flex items-center gap-3"
+                            >
+                              <Trophy size={18} fill="white" /> KẾT QUẢ CHUNG CUỘC
+                            </button>
+                          ) : rounds[currentRoundNumber - 1]?.isCompleted ? (
+                            <button 
+                              onClick={nextRound}
+                              className="px-8 py-3.5 bg-chess-blue text-white rounded-2xl font-bold text-sm hover:bg-chess-ink hover:scale-105 active:scale-95 shadow-xl shadow-chess-blue/30 transition-all flex items-center gap-3"
+                            >
+                              TIẾP TỤC VÒNG {currentRoundNumber + 1} <Play size={18} fill="white" />
+                            </button>
+                          ) : (
+                            <button 
+                              onClick={completeRound}
+                              className="px-8 py-3.5 border-2 border-chess-blue text-chess-blue rounded-2xl font-bold text-sm hover:bg-chess-blue hover:text-white transition-all flex items-center gap-3"
+                            >
+                              HOÀN THÀNH VÒNG <CheckCircle2 size={18} />
+                            </button>
+                          )}
+                        </div>
+                      </div>
+
+                      {isTournamentFinished && (
+                        <motion.div 
+                          initial={{ opacity: 0, scale: 0.95 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          className="mb-10 p-8 bg-chess-gold rounded-3xl text-white text-center shadow-xl shadow-chess-gold/20 relative"
+                        >
+                          <div className="absolute -top-4 -right-4 bg-white p-3 rounded-2xl shadow-lg border border-chess-gold/10">
+                             <Trophy size={24} className="text-chess-gold" />
+                          </div>
+                          <h3 className="text-3xl font-serif italic font-bold mb-2 uppercase">Vinh danh nhà vô địch</h3>
+                          <p className="text-sm opacity-80 font-mono tracking-widest uppercase">Giải đấu đã kết thúc thắng lợi sau {totalRounds} vòng đấu</p>
+                        </motion.div>
+                      )}
+
+                      <div className="space-y-6">
+                        {rounds[currentRoundNumber - 1]?.pairings.map((pairing, idx) => (
+                          <div key={idx} className="group relative">
+                            <div className="absolute -left-2 top-1/2 -translate-y-1/2 w-1 h-0 group-hover:h-12 bg-chess-gold rounded-full transition-all duration-300"></div>
+                            <div className="flex flex-col md:flex-row items-center gap-6 p-6 md:p-8 bg-chess-bg/40 border border-chess-ink/5 rounded-[32px] hover:bg-white hover:shadow-xl hover:border-chess-gold/10 transition-all">
+                              
+                              {/* White Player */}
+                              <div className="flex-1 w-full text-center md:text-left">
+                                <div className="flex items-center gap-4 justify-center md:justify-start mb-2">
+                                  <div className="w-12 h-12 flex items-center justify-center bg-white border-2 border-chess-ink/10 rounded-2xl font-serif text-xl font-bold shadow-sm">W</div>
+                                  <div>
+                                    <p className="text-xl font-bold text-chess-blue leading-none">{pairing.white?.name}</p>
+                                    <div className="flex items-center gap-2 mt-2 opacity-40 font-mono text-[10px] justify-center md:justify-start">
+                                      <span>RATING: {pairing.white?.rating || '---'}</span>
+                                      <span className="w-1 h-1 rounded-full bg-chess-ink/50"></span>
+                                      <span>SCORE: {pairing.white?.score}</span>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              
+                              {/* VS / Result Center */}
+                              <div className="flex flex-col items-center justify-center gap-4 py-2 px-6 border-y md:border-y-0 md:border-x border-chess-ink/5 md:min-w-[180px]">
+                                <div className="flex gap-1.5 focus-within:ring-2 ring-chess-gold/20 rounded-xl p-1 transition-all">
+                                  {pairing.black ? (
+                                    <>
+                                      <button 
+                                        onClick={() => updateResult(idx, '1-0')}
+                                        disabled={rounds[currentRoundNumber - 1].isCompleted}
+                                        className={`w-12 py-2 text-[11px] font-black rounded-lg border transition-all ${pairing.result === '1-0' ? 'bg-chess-blue text-white shadow-lg shadow-chess-blue/30 border-chess-blue' : 'bg-white border-chess-ink/10 hover:border-chess-blue/30'}`}
+                                      >
+                                        1-0
+                                      </button>
+                                      <button 
+                                        onClick={() => updateResult(idx, '0.5-0.5')}
+                                        disabled={rounds[currentRoundNumber - 1].isCompleted}
+                                        className={`w-12 py-2 text-[11px] font-black rounded-lg border transition-all ${pairing.result === '0.5-0.5' ? 'bg-chess-blue text-white shadow-lg shadow-chess-blue/30 border-chess-blue' : 'bg-white border-chess-ink/10 hover:border-chess-blue/30'}`}
+                                      >
+                                        ½-½
+                                      </button>
+                                      <button 
+                                        onClick={() => updateResult(idx, '0-1')}
+                                        disabled={rounds[currentRoundNumber - 1].isCompleted}
+                                        className={`w-12 py-2 text-[11px] font-black rounded-lg border transition-all ${pairing.result === '0-1' ? 'bg-chess-blue text-white shadow-lg shadow-chess-blue/30 border-chess-blue' : 'bg-white border-chess-ink/10 hover:border-chess-blue/30'}`}
+                                      >
+                                        0-1
+                                      </button>
+                                    </>
+                                  ) : (
+                                    <div className="px-4 py-2 bg-green-50 text-green-700 rounded-xl border border-green-200 text-[10px] font-black tracking-widest uppercase flex items-center gap-2">
+                                       <CheckCircle2 size={12} /> BỨC PHÁ (BYE)
+                                    </div>
+                                  )}
+                                </div>
+                                {pairing.black && (
+                                  <button 
+                                    onClick={() => exportMatchToWord(pairing, currentRoundNumber, idx)}
+                                    className="flex items-center gap-2 text-[9px] uppercase font-bold text-chess-blue/40 hover:text-chess-gold transition-colors py-1 px-3 bg-white rounded-full border border-chess-ink/5"
+                                  >
+                                    <FileDown size={12} /> Biên bản trận bàn {idx + 1}
+                                  </button>
+                                )}
+                              </div>
+
+                              {/* Black Player */}
+                              <div className="flex-1 w-full text-center md:text-right">
+                                <div className="flex items-center gap-4 justify-center md:justify-end mb-2 flex-row-reverse">
+                                  <div className="w-12 h-12 flex items-center justify-center bg-chess-ink text-white border-2 border-chess-ink/10 rounded-2xl font-serif text-xl font-bold shadow-sm">B</div>
+                                  <div>
+                                    <p className="text-xl font-bold text-chess-blue leading-none">{pairing.black?.name || '---'}</p>
+                                    <div className="flex items-center gap-2 mt-2 opacity-40 font-mono text-[10px] justify-center md:justify-end">
+                                      <span>SCORE: {pairing.black?.score || 0}</span>
+                                      <span className="w-1 h-1 rounded-full bg-chess-ink/50"></span>
+                                      <span>RATING: {pairing.black?.rating || '---'}</span>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   </motion.section>
                 </AnimatePresence>
 
                 {/* History */}
-                <section className="border border-[#141414] p-6 bg-white/30">
-                  <h3 className="text-lg font-bold mb-4 flex items-center gap-2 border-b border-[#141414] pb-2 italic font-serif">
-                    <FileText size={18} /> Lịch sử vòng đấu
+                <section className="chess-card p-8 border-none bg-white shadow-lg shadow-chess-ink/5">
+                  <h3 className="text-xl font-bold mb-8 flex items-center gap-2 text-chess-blue italic font-serif opacity-60">
+                    <FileText size={22} className="text-chess-gold" /> Lịch sử vòng đấu
                   </h3>
-                  <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
                     {rounds.map((r, i) => (
-                      <div 
+                      <button 
                         key={i} 
                         onClick={() => r.isCompleted && setCurrentRoundNumber(r.number)}
-                        className={`p-3 border border-[#141414] text-center cursor-pointer transition-all ${currentRoundNumber === r.number ? 'bg-[#141414] text-white' : 'hover:bg-white'}`}
+                        className={`p-5 rounded-[24px] border-2 text-center transition-all group ${currentRoundNumber === r.number ? 'bg-chess-blue border-chess-blue text-white shadow-xl shadow-chess-blue/30' : r.isCompleted ? 'bg-white border-chess-ink/5 hover:border-chess-gold text-chess-blue' : 'bg-chess-bg border-transparent opacity-50 cursor-not-allowed'}`}
                       >
-                        <p className="text-[10px] uppercase font-bold opacity-50">Vòng</p>
-                        <p className="text-xl font-black">{r.number}</p>
-                        <p className={`text-[8px] uppercase font-bold ${r.isCompleted ? 'text-green-500' : 'text-orange-500'}`}>
+                        <p className={`text-[9px] uppercase font-black tracking-widest mb-2 ${currentRoundNumber === r.number ? 'text-white/40' : 'text-chess-ink/30'}`}>Round</p>
+                        <p className="text-3xl font-serif italic font-black line-height-none">{r.number}</p>
+                        <div className={`mt-3 inline-flex items-center gap-1 text-[8px] font-bold uppercase px-2 py-0.5 rounded-full ${r.isCompleted ? 'bg-green-100 text-green-700' : 'bg-chess-gold/10 text-chess-gold'}`}>
                           {r.isCompleted ? 'Xong' : 'Đang đấu'}
-                        </p>
-                      </div>
+                        </div>
+                      </button>
                     ))}
                   </div>
                 </section>
